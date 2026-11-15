@@ -706,7 +706,7 @@ svg.g{width:1em;height:1em;fill:currentColor;flex:none;display:block}
 #mk.anim{transition:transform .25s cubic-bezier(0,0,.25,1)}
 
 /* top */
-.top{position:absolute;left:0;right:0;top:0;z-index:800;padding-top:calc(var(--st) + 8px);padding-left:max(12px,var(--sl));padding-right:max(12px,var(--sr));display:grid;gap:8px;pointer-events:none;padding-bottom:6px}
+.top{position:absolute;left:0;right:0;top:0;z-index:800;padding-top:calc(var(--st) + 8px);padding-left:max(12px,var(--sl));padding-right:max(12px,var(--sr));display:grid;grid-template-columns:minmax(0,1fr);gap:8px;pointer-events:none;padding-bottom:6px}
 .top>*{pointer-events:auto}
 .srow{display:flex;gap:8px}
 .search{position:relative;flex:1;min-width:0}
@@ -723,8 +723,9 @@ svg.g{width:1em;height:1em;fill:currentColor;flex:none;display:block}
 .chip[aria-pressed="false"] .ic{filter:grayscale(1) brightness(.8)}
 .chip small{color:var(--muted);font-variant-numeric:tabular-nums}
 .qbanner{display:flex;gap:8px;align-items:center;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--glass-hi);border-left:4px solid var(--qc);border-radius:14px;padding:4px 4px 4px 12px;font-size:14px;min-height:42px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
-.qbanner span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qbanner button{width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:20px}
+.qbanner{min-width:0;max-width:100%}
+.qbanner span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qbanner button{flex:none;width:40px;height:40px;border:0;background:none;color:var(--muted);font-size:20px}
 .menu{position:absolute;z-index:850;top:calc(var(--st) + 62px);right:max(12px,var(--sr));background:rgba(30,31,34,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--glass-hi);border-radius:16px;padding:6px;display:grid;gap:2px;min-width:220px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .menu button{height:44px;border:0;background:none;border-radius:8px;text-align:left;padding:0 12px;font-size:15px}
 .menu button[aria-pressed="true"]{background:var(--panel-3);color:var(--gold)}
@@ -1553,7 +1554,7 @@ $("q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur();});
 addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("fsheet").hidden)closeFilters();else if(adding)setAdd(false);else closeCard();}});
 addEventListener("resize",()=>{snap(sheetState);});
 
-window.APPV="0c61ee9d";
+window.APPV="b0c35add";
 if("serviceWorker" in navigator&&location.protocol==="https:"){
   let reloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloaded)return;reloaded=true;location.reload();});
