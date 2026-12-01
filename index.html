@@ -748,7 +748,7 @@ svg.g{width:1em;height:1em;fill:currentColor;flex:none;display:block}
 .pct{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);white-space:nowrap}
 .bar{height:4px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;display:block;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0 0;padding:4px;background:rgba(255,255,255,.06);border-radius:14px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0 0;padding:4px;background:rgba(255,255,255,.06);border-radius:14px}
 .tabs button{background:none;border:0;border-radius:10px;height:50px;color:var(--muted);font-size:11.5px;font-weight:600;display:grid;place-items:center;align-content:center;gap:3px;padding:0}
 .tabs button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-selected="true"]{color:var(--gold);background:rgba(216,182,100,.13)}
@@ -900,6 +900,30 @@ svg.g{width:1em;height:1em;fill:currentColor;flex:none;display:block}
 .tg{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px;border:1px solid var(--line);color:var(--faint)}
 .tg.core{border-color:var(--gold-dim);color:var(--gold)}
 .tg.q{border-color:#5b4a73;color:#c9b0e8}
+/* weapons */
+.wbar{display:grid;gap:10px;padding:12px 16px 4px}
+.wstats{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wstats .lab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+.stat{min-width:48px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);font-size:13.5px;font-weight:700;padding:0 10px}
+.stat[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1712}
+.wsort{display:flex;gap:6px;flex-wrap:wrap}
+.wsort button{height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:none;color:var(--muted);font-size:13px;padding:0 12px}
+.wsort button[aria-pressed="true"]{color:var(--fg);background:rgba(255,255,255,.1)}
+.wrow{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.05);text-align:left;padding:8px 16px;min-height:60px}
+.wrow .wi{width:40px;height:40px;border-radius:8px;background:#2d2b27;overflow:hidden}
+.wrow .wi span{display:block;width:40px;height:40px}
+.wrow b{font-weight:600;font-size:15px;display:block;line-height:1.2}
+.wrow small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3;margin-top:2px;font-variant-numeric:tabular-nums}
+.wrow .wr{display:grid;justify-items:end;gap:5px}
+.grades{display:flex;gap:3px}
+.gr{min-width:30px;height:22px;border-radius:6px;font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 4px;background:#34322e;color:#b5ad9d;font-variant-numeric:tabular-nums}
+.gr i{font-style:normal;font-weight:500;opacity:.75;margin-right:2px;font-size:10px}
+.gr.S,.gr.A{background:#e4c25a;color:#1a1712}
+.gr.B{background:#7fb36f;color:#11170f}
+.gr.C{background:#5f8fc9;color:#0d1420}
+.wpin{font-size:12px;color:var(--gold);display:flex;gap:4px;align-items:center;white-space:nowrap}
+.wpin.no{color:var(--faint)}
+.wrow.done b{color:var(--faint);text-decoration:line-through}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (min-width:700px){.sheet{left:50%;right:auto;width:440px;margin-left:-220px}}
 </style>
@@ -938,6 +962,7 @@ svg.g{width:1em;height:1em;fill:currentColor;flex:none;display:block}
       <button type="button" role="tab" data-tab="zones" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Зони</button>
       <button type="button" role="tab" data-tab="list" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg>Списък</button>
       <button type="button" role="tab" data-tab="route" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/></svg>Маршрут</button>
+      <button type="button" role="tab" data-tab="weapons" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5 20.5 3.5 20.5 9.5 9 21 3 15z"/><path d="M6 12l6 6M4.5 19.5l2-2"/></svg>Оръжия</button>
       <button type="button" role="tab" data-tab="q" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h4"/></svg>Куестове</button>
     </div>
   </div>
@@ -1255,13 +1280,14 @@ const chip=k=>{const c=CATS[k],n=CNT.c[k];return `<button class="chip" type="but
 function setTab(t){tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));$("body").scrollTop=0;renderTab();}
 function renderTab(){
   const b=$("body");
-  if(query&&tab!=="q"){tab="list";document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab==="list"));}
+  if(query&&tab!=="q"&&tab!=="weapons"){tab="list";document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab==="list"));}
   if(tab==="zones"){
     b.innerHTML=`<div class="lg"><span>${MLABEL[curM]}</span><span>${zone?`<button class="link" type="button" id="allZones" style="min-height:0;font-size:12px">Цялата карта</button>`:""}</span></div>`+
       A.zones.filter(z=>z.m===curM).map(z=>{const c=CNT.zc[z.id]||[0,0];
       return `<button class="zone" type="button" data-z="${z.id}" aria-pressed="${zone===z.id}"><b>${esc(z.label)}</b><small>${c[0]}/${c[1]}</small><span class="bar"><i style="width:${c[1]?c[0]/c[1]*100:0}%"></i></span></button>`;}).join("");
   } else if(tab==="list") renderList();
   else if(tab==="q") renderQ();
+  else if(tab==="weapons") renderWeapons();
   else renderRoute();
   if(!$("fsheet").hidden) renderFilters();
 }
@@ -1335,6 +1361,57 @@ function whereText(p,short){const i=p.info||{};if(!i.gn) return "";
   return short?`${i.gd} м ${i.gdir.replace("но","н.")} от „${i.gn}“`:`~${i.gd} м ${i.gdir} от „${i.gn}“${h}`;}
 const SRC={"Treasure":"Лежи на земята или в сандък","Enemy drop":"Пада от враг","Event reward":"Награда от бос, куест или събитие"};
 const STN={str:"Str",dex:"Dex",int:"Int",fai:"Fai",arc:"Arc"};
+/* ---------- weapons browser ---------- */
+const WPN=(A.weapons||[]).map((r,i)=>({i,name:r[0],cat:r[1],req:r[2],scl:r[3],wt:r[4],pin:r[5],ic:r[6],fx:r[7],som:r[8]}));
+const STATS=[["str","Str"],["dex","Dex"],["int","Int"],["fai","Fai"],["arc","Arc"]];
+const GV={S:6,A:5,B:4,C:3,D:2,E:1};
+const WCAT={"Other":"Други (нови типове от DLC)"};
+function wIcon(w,size){if(w.ic<0)return svgG("weapon");const [c,S]=A.wsprite,k=w.ic;
+  return `<span style="background:url(weapons.webp) ${-(k%c)*size}px ${-Math.floor(k/c)*size}px/${c*size}px auto no-repeat"></span>`;}
+function wGrades(w){const ks=STATS.filter(([k])=>w.scl[k]);if(!ks.length)return `<span class="gr" title="без скалиране">—</span>`;
+  return ks.map(([k,l])=>`<span class="gr ${w.scl[k]}"><i>${l}</i>${w.scl[k]}</span>`).join("");}
+function wReq(w){return STATS.map(([k,l],j)=>w.req[j]?`${l} ${w.req[j]}`:null).filter(Boolean).join(" · ")||"без изисквания";}
+function wList(){
+  const ws=st.wstat||[], q=query.toLowerCase();
+  let L=WPN.filter(w=>(!q||(w.name+" "+w.cat).toLowerCase().includes(q))&&(!st.wmap||w.pin)&&ws.every(k=>w.scl[k]));
+  const best=w=>Math.max(0,...(ws.length?ws:STATS.map(s=>s[0])).map(k=>GV[w.scl[k]]||0));
+  const sum=w=>(ws.length?ws:STATS.map(s=>s[0])).reduce((a,k)=>a+(GV[w.scl[k]]||0),0);
+  const so=st.wsort||"type";
+  if(so==="scale") L.sort((a,b)=>best(b)-best(a)||sum(b)-sum(a)||a.name.localeCompare(b.name));
+  else if(so==="weight") L.sort((a,b)=>a.wt-b.wt||a.name.localeCompare(b.name));
+  else if(so==="req") L.sort((a,b)=>a.req.reduce((x,y)=>x+y,0)-b.req.reduce((x,y)=>x+y,0)||a.name.localeCompare(b.name));
+  else L.sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
+  return L;
+}
+function wRow(w){const p=w.pin&&byId.get(w.pin),f=p&&st.found[p.id];
+  return `<button class="wrow${f?" done":""}" type="button" data-w="${w.i}"><span class="wi">${wIcon(w,40)}</span>
+    <span style="min-width:0"><b>${esc(w.name)}</b><small>${esc(w.cat==="Other"?"DLC":w.cat)} · ${esc(wReq(w))} · ${w.wt} кг</small></span>
+    <span class="wr"><span class="grades">${wGrades(w)}</span>${p?`<span class="wpin">${f?"✓ намерено":"◉ на картата"}</span>`:`<span class="wpin no">не е на картата</span>`}</span></button>`;}
+function renderWeapons(){
+  const b=$("body"),ws=st.wstat||[],so=st.wsort||"type",L=wList();
+  let h=`<div class="wbar"><div class="wstats"><span class="lab">Скалира с</span>${STATS.map(([k,l])=>`<button class="stat" type="button" data-ws="${k}" aria-pressed="${ws.includes(k)}">${l}</button>`).join("")}</div>
+    <div class="wsort">${[["type","По тип"],["scale","Най-добро скалиране"],["req","Най-ниски изисквания"],["weight","Най-леки"]].map(([k,l])=>`<button type="button" data-wsort="${k}" aria-pressed="${so===k}">${l}</button>`).join("")}</div>
+    <label class="sw" style="min-height:40px;border:0">Само тези на картата<input type="checkbox" id="wmap" ${st.wmap?"checked":""}></label></div>`;
+  h+=`<div class="lg"><span>${ws.length?"Скалират с "+ws.map(k=>STATS.find(s=>s[0]===k)[1]).join(" + "):"Всички оръжия и щитове"}</span><span>${L.length}</span></div>`;
+  if(!L.length){b.innerHTML=h+`<p class="empty">Няма оръжие, което да скалира с всички избрани характеристики. Махни някоя.</p>`;return;}
+  if(so==="type"&&!query){
+    const g={};L.forEach(w=>(g[w.cat]??=[]).push(w));st.lc=st.lc||{};
+    for(const c of Object.keys(g)){const open=st.lc["w_"+c]===1||ws.length>0,found=g[c].filter(w=>w.pin&&st.found[w.pin]).length;
+      h+=`<button class="acc" type="button" data-acc="w_${esc(c)}" aria-expanded="${open}" style="--c:#5792d6"><span class="ic">${svgG("weapon")}</span><b>${esc(WCAT[c]||c)}</b><small>${g[c].length}</small><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>`;
+      if(open) h+=g[c].map(wRow).join("");}
+  } else h+=L.slice(0,st.wlim||120).map(wRow).join("")+(L.length>(st.wlim||120)?`<button class="btn more" type="button" data-wmore="1">Покажи още (${L.length-(st.wlim||120)})</button>`:"");
+  h+=`<p class="credit">Скалирането е при +0 (без подобрение). За част от DLC оръжията липсва в данните. Оръжията „не е на картата“ се купуват, разменят се за Remembrance или са награда от NPC.</p>`;
+  b.innerHTML=h;
+}
+function openWeapon(w){
+  if(w.pin&&byId.get(w.pin)){select(w.pin,true);snap("peek");return;}
+  sel=null; card.dataset.form=1; card.style.setProperty("--c","#5792d6");
+  card.innerHTML=`<div class="grab"></div><div class="card-h"><span class="ico" style="--c:#5792d6">${wIcon(w,50)}</span><div style="min-width:0"><div class="meta">${esc(w.cat==="Other"?"DLC оръжие":w.cat)}</div><h3>${esc(w.name)}</h3><div class="where">Не е на картата</div></div><button class="x" type="button" id="cx" aria-label="Затвори">×</button></div>
+   <div class="body"><div class="card-b"><dl class="kv"><dt>Изисква</dt><dd>${esc(wReq(w))}</dd><dt>Скалиране</dt><dd><span class="grades">${wGrades(w)}</span></dd><dt>Тегло</dt><dd>${w.wt}</dd><dt>Камъни</dt><dd>${w.som?"Somber (до +10)":"Обикновени (до +25)"}</dd></dl>
+   <div class="help">Това оръжие не лежи никъде по света: купува се от търговец, разменя се за Remembrance при Enia в Roundtable Hold или е награда от NPC. Виж точно откъде в wiki.</div>
+   <div class="btns" style="gap:16px"><a class="wl" href="${wikiUrl(w.name)}" target="_blank" rel="noopener">Wiki ↗</a><a class="wl" href="${w.fx||fextraUrl(w.name)}" target="_blank" rel="noopener">Fextralife ↗</a></div></div></div>`;
+  openCard(); $("cx").onclick=closeCard; bindCardDrag();
+}
 function renderCard(){
   const p=sel&&byId.get(sel); if(!p) return;
   delete card.dataset.form;
@@ -1502,6 +1579,11 @@ document.addEventListener("click",e=>{
   if(t.id==="allZones"){zone=null;fitLayer();render();return;}
   if(t.dataset.t){toggle(t.dataset.t);return;}
   if(t.dataset.id){select(t.dataset.id,true);snap("peek");return;}
+  if(t.dataset.ws){const k=t.dataset.ws;st.wstat=st.wstat||[];st.wstat=st.wstat.includes(k)?st.wstat.filter(x=>x!==k):[...st.wstat,k];save();renderWeapons();return;}
+  if(t.dataset.wsort){st.wsort=t.dataset.wsort;st.wlim=120;save();renderWeapons();return;}
+  if(t.dataset.wmore){st.wlim=(st.wlim||120)+200;const sc=$("body").scrollTop;renderWeapons();$("body").scrollTop=sc;return;}
+  if(t.dataset.w){openWeapon(WPN[+t.dataset.w]);return;}
+  if(t.dataset.acc&&t.dataset.acc.startsWith("w_")){st.lc=st.lc||{};const k=t.dataset.acc;st.lc[k]=st.lc[k]===1?0:1;save();const sc=$("body").scrollTop;renderWeapons();$("body").scrollTop=sc;return;}
   if(t.dataset.acc){st.lc=st.lc||{};const k=t.dataset.acc;st.lc[k]=st.lc[k]===1?0:1;save();const sc=$("body").scrollTop;renderList();$("body").scrollTop=sc;return;}
   if(t.dataset.more){st.lc=st.lc||{};const k="n_"+t.dataset.more;st.lc[k]=(st.lc[k]||60)+200;const sc=$("body").scrollTop;renderList();$("body").scrollTop=sc;return;}
   if(t.dataset.m&&t.closest("#seg")){sel=null;closeCard();setLayer(t.dataset.m);return;}
@@ -1544,6 +1626,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
   if(e.target.id==="hideFound"){st.hideFound=e.target.checked;save();render();}
+  if(e.target.id==="wmap"){st.wmap=e.target.checked;save();renderWeapons();return;}
   if(e.target.id==="showNc"){st.showNc=e.target.checked;save();render();return;}
   if(e.target.id==="zoneLabels"){st.labels=e.target.checked;save();redraw();}
 });
@@ -1554,7 +1637,7 @@ $("q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur();});
 addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("fsheet").hidden)closeFilters();else if(adding)setAdd(false);else closeCard();}});
 addEventListener("resize",()=>{snap(sheetState);});
 
-window.APPV="b0c35add";
+window.APPV="15ab247d";
 if("serviceWorker" in navigator&&location.protocol==="https:"){
   let reloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloaded)return;reloaded=true;location.reload();});
