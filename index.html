@@ -924,6 +924,33 @@ svg.g{width:1em;height:1em;fill:currentColor;flex:none;display:block}
 .wpin{font-size:12px;color:var(--gold);display:flex;gap:4px;align-items:center;white-space:nowrap}
 .wpin.no{color:var(--faint)}
 .wrow.done b{color:var(--faint);text-decoration:line-through}
+.gseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 16px 0;padding:3px;border-radius:12px;background:rgba(255,255,255,.06)}
+.gseg button{height:36px;border:0;border-radius:9px;background:none;color:var(--muted);font-size:13.5px;font-weight:600}
+.gseg button[aria-pressed="true"]{background:rgba(216,182,100,.16);color:var(--gold)}
+.gi{display:block;border-radius:8px;background:#2d2b27 no-repeat;flex:none}
+.arow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.05);text-align:left;padding:8px 16px;min-height:64px}
+.arow .ics{display:grid;grid-template-columns:repeat(2,26px);gap:2px}
+.arow .ics .gi{width:26px;height:26px;border-radius:5px}
+.arow b{font-weight:600;font-size:15px;display:block;line-height:1.2}
+.arow small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums}
+.arow .wr{display:grid;justify-items:end;gap:5px}
+.arow.done b{color:var(--faint);text-decoration:line-through}
+.wpin.drop{color:#c9a46a}
+.num{font-size:12px;font-weight:700;color:var(--fg);background:#34322e;border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.effs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ef{font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 6px;background:rgba(127,179,111,.16);color:#a6d494;white-space:nowrap}
+.ef.neg{background:rgba(214,96,80,.16);color:#eb9a8c}
+.pieces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:2px 0 12px}
+.pieces figure{margin:0;display:grid;justify-items:center;gap:4px;text-align:center}
+.pieces .gi{width:64px;height:64px;border-radius:10px;max-width:100%}
+.pieces figcaption{font-size:11px;line-height:1.2;color:var(--muted)}
+.stt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin:4px 0 12px}
+.stt th{font-weight:500;color:var(--muted);text-align:left;padding:3px 0}
+.stt td{text-align:right;padding:3px 0 3px 8px;font-weight:600}
+.stt tr+tr th,.stt tr+tr td{border-top:1px solid rgba(255,255,255,.05)}
+.sect{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:10px 0 4px}
+.dropb{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:44px;align-items:center;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.04);padding:6px 12px;text-align:left;font-size:14px;margin-bottom:6px}
+.dropb small{color:var(--muted);font-size:12px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (min-width:700px){.sheet{left:50%;right:auto;width:440px;margin-left:-220px}}
 </style>
@@ -962,7 +989,7 @@ svg.g{width:1em;height:1em;fill:currentColor;flex:none;display:block}
       <button type="button" role="tab" data-tab="zones" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Зони</button>
       <button type="button" role="tab" data-tab="list" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".6"/><circle cx="4" cy="12" r=".6"/><circle cx="4" cy="18" r=".6"/></svg>Списък</button>
       <button type="button" role="tab" data-tab="route" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/></svg>Маршрут</button>
-      <button type="button" role="tab" data-tab="weapons" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5 20.5 3.5 20.5 9.5 9 21 3 15z"/><path d="M6 12l6 6M4.5 19.5l2-2"/></svg>Оръжия</button>
+      <button type="button" role="tab" data-tab="weapons" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5 20.5 3.5 20.5 9.5 9 21 3 15z"/><path d="M6 12l6 6M4.5 19.5l2-2"/></svg>Екипировка</button>
       <button type="button" role="tab" data-tab="q" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h4"/></svg>Куестове</button>
     </div>
   </div>
@@ -1170,6 +1197,7 @@ function draw(){
   }
   if(openR) drawRoute(R,k,ox,oy);
   if(openQ) drawQuest(R,k,ox,oy);
+  drawDrop(k,ox,oy);
   if(selD){const s=stamp(selD.p,R+3,!!st.found[selD.p.id]);ctx.beginPath();ctx.arc(selD.x,selD.y,R+10,0,7);ctx.fillStyle="rgba(216,182,100,.28)";ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle="#f3d88f";ctx.stroke();ctx.drawImage(s,selD.x-s._o,selD.y-s._o,s.width/DPR,s.height/DPR);}
 }
 function drawQuest(R,k,ox,oy){
@@ -1287,7 +1315,7 @@ function renderTab(){
       return `<button class="zone" type="button" data-z="${z.id}" aria-pressed="${zone===z.id}"><b>${esc(z.label)}</b><small>${c[0]}/${c[1]}</small><span class="bar"><i style="width:${c[1]?c[0]/c[1]*100:0}%"></i></span></button>`;}).join("");
   } else if(tab==="list") renderList();
   else if(tab==="q") renderQ();
-  else if(tab==="weapons") renderWeapons();
+  else if(tab==="weapons") renderGear();
   else renderRoute();
   if(!$("fsheet").hidden) renderFilters();
 }
@@ -1389,7 +1417,7 @@ function wRow(w){const p=w.pin&&byId.get(w.pin),f=p&&st.found[p.id];
     <span class="wr"><span class="grades">${wGrades(w)}</span>${p?`<span class="wpin">${f?"✓ намерено":"◉ на картата"}</span>`:`<span class="wpin no">не е на картата</span>`}</span></button>`;}
 function renderWeapons(){
   const b=$("body"),ws=st.wstat||[],so=st.wsort||"type",L=wList();
-  let h=`<div class="wbar"><div class="wstats"><span class="lab">Скалира с</span>${STATS.map(([k,l])=>`<button class="stat" type="button" data-ws="${k}" aria-pressed="${ws.includes(k)}">${l}</button>`).join("")}</div>
+  let h=gearSeg()+`<div class="wbar"><div class="wstats"><span class="lab">Скалира с</span>${STATS.map(([k,l])=>`<button class="stat" type="button" data-ws="${k}" aria-pressed="${ws.includes(k)}">${l}</button>`).join("")}</div>
     <div class="wsort">${[["type","По тип"],["scale","Най-добро скалиране"],["req","Най-ниски изисквания"],["weight","Най-леки"]].map(([k,l])=>`<button type="button" data-wsort="${k}" aria-pressed="${so===k}">${l}</button>`).join("")}</div>
     <label class="sw" style="min-height:40px;border:0">Само тези на картата<input type="checkbox" id="wmap" ${st.wmap?"checked":""}></label></div>`;
   h+=`<div class="lg"><span>${ws.length?"Скалират с "+ws.map(k=>STATS.find(s=>s[0]===k)[1]).join(" + "):"Всички оръжия и щитове"}</span><span>${L.length}</span></div>`;
@@ -1412,6 +1440,132 @@ function openWeapon(w){
    <div class="btns" style="gap:16px"><a class="wl" href="${wikiUrl(w.name)}" target="_blank" rel="noopener">Wiki ↗</a><a class="wl" href="${w.fx||fextraUrl(w.name)}" target="_blank" rel="noopener">Fextralife ↗</a></div></div></div>`;
   openCard(); $("cx").onclick=closeCard; bindCardDrag();
 }
+/* ---------- gear: segmented (weapons / armor / talismans) ---------- */
+const GSEG=[["w","Оръжия"],["a","Броня"],["t","Талисмани"]];
+function gearSeg(){const g=st.gear||"w";return `<div class="gseg" role="group" aria-label="Вид екипировка">${GSEG.map(([k,l])=>`<button type="button" data-gear="${k}" aria-pressed="${g===k}">${l}</button>`).join("")}</div>`;}
+function renderGear(){const g=st.gear||"w";if(g==="a")renderArmor();else if(g==="t")renderTalis();else renderWeapons();}
+function gIcon(k,size){if(k<0)return `<span class="gi" style="width:${size}px;height:${size}px"></span>`;const [c]=A.gsprite;
+  return `<span class="gi" style="width:${size}px;height:${size}px;background-image:url(gear.webp);background-size:${c*size}px auto;background-position:${-(k%c)*size}px ${-Math.floor(k/c)*size}px"></span>`;}
+const EFF_BG={"Attack Power":"атака","Physical Attack Power":"физ. атака","Magic Attack Power":"магическа атака","Fire Attack Power":"огнена атака","Lightning Attack Power":"мълния атака","Holy Attack Power":"свята атака",
+ "Absorption":"защита от всичко","Physical Absorption":"физ. защита","Magic Absorption":"маг. защита","Fire Absorption":"защита от огън","Lightning Absorption":"защита от мълния","Holy Absorption":"свята защита","Elemental Absorption":"защита от стихии",
+ "Maximum Health":"макс. HP","Maximum Stamina":"макс. стамина","Maximum Focus":"макс. FP","Maximum Equip Load":"товароносимост","Health Points":"HP","Focus Points":"FP",
+ "Vigor":"Vigor","Mind":"Mind","Endurance":"Endurance","Strength":"Str","Dexterity":"Dex","Intelligence":"Int","Faith":"Fai","Arcane":"Arc",
+ "Immunity":"имунитет","Robustness":"устойчивост","Focus":"фокус","Death Blight Resistance":"срещу смърт","Flask Health Restoration":"лечение от фласка","Flask Focus Restoration":"FP от фласка",
+ "Stamina Recovery Speed":"възст. на стамина","Rune Acquisition":"руни","Item Discovery":"намиране на предмети","Casting Speed":"бързина на магии","Poise":"poise","Memory Slots":"слотове за магии",
+ "Sorcery Focus Consumption":"FP за магии","Incantation Focus Consumption":"FP за заклинания","Spell Focus Consumption":"FP за магии","Pyromancy Focus Consumption":"FP за пиромантия","Skill Focus Consumption":"FP за умения",
+ "Enemy Hearing":"чуваемост от врагове","Fall Damage":"щети от падане","Stamina Attack Rate":"стамина за атака","Bow Distance":"обсег на лък","Spell Duration":"времетраене на магии"};
+function effTxt(e){const [a,v,mul,pos]=e,n=EFF_BG[a]||a;let t;
+  if(mul){const d=Math.round((v-1)*1000)/10;if(!d)return "";t=(d>0?"+":"")+d+"% "+n;}else{if(!v)return "";t=(v>0?"+":"")+(Math.round(v*10)/10)+" "+n;}
+  return `<span class="ef${pos?"":" neg"}">${esc(t)}</span>`;}
+function effList(es){const h=(es||[]).map(effTxt).filter(Boolean).join("");return h?`<span class="effs">${h}</span>`:"";}
+/* armor */
+const SLOTS=["Глава","Тяло","Ръце","Крака"];
+const NEGN=["Физ.","Strike","Slash","Pierce","Магия","Огън","Мълния","Свято"];
+const RESN=["Имунитет","Устойчивост","Фокус","Виталност"];
+const ARM=(A.armor||[]).map((r,i)=>{const ps=r[2].map(p=>({name:p[0],slot:p[1],ic:p[2],wt:p[3],po:p[4],neg:p[5],res:p[6],eff:p[7],alt:p[8],pin:p[9]||null}));
+  const base=[0,1,2,3].map(k=>ps.find(p=>p.slot===k&&!p.alt)||ps.find(p=>p.slot===k)).filter(Boolean);
+  const tot={wt:base.reduce((a,p)=>a+p.wt,0),po:base.reduce((a,p)=>a+p.po,0),neg:NEGN.map((_,j)=>base.reduce((a,p)=>a+p.neg[j],0)),res:RESN.map((_,j)=>base.reduce((a,p)=>a+p.res[j],0))};
+  return {i,name:r[0],dlc:r[1],ps,base,tot,pin:r[3]||null,drop:r[4]||null,fx:r[5]};});
+const r1=v=>Math.round(v*10)/10;
+const elem=o=>(o.neg[4]+o.neg[5]+o.neg[6]+o.neg[7])/4;
+function aWhere(a){const p=a.pin&&byId.get(a.pin);
+  if(p) return `<span class="wpin">${st.found[p.id]?"✓ намерено":"◉ на картата"}</span>`;
+  if(a.drop) return `<span class="wpin drop">☍ пада ~${a.drop.c}%</span>`;
+  return `<span class="wpin no">купува се / NPC</span>`;}
+function aList(){
+  const q=query.toLowerCase(),slot=st.aslot??-1,so=st.asort||"name";
+  let L;
+  if(slot>=0){L=[];ARM.forEach(a=>a.ps.forEach((p,k)=>{if(p.slot===slot&&(!q||(p.name+" "+a.name).toLowerCase().includes(q))&&(!st.amap||a.pin||a.drop))L.push({a,p,k,o:p});}));}
+  else L=ARM.filter(a=>(!q||(a.name+" "+a.ps.map(p=>p.name).join(" ")).toLowerCase().includes(q))&&(!st.amap||a.pin||a.drop)&&(!st.afull||a.base.length===4)).map(a=>({a,o:a.tot}));
+  const key={phys:o=>-o.neg[0],elem:o=>-elem(o),poise:o=>-o.po,weight:o=>o.wt,eff:o=>-(o.neg[0]/Math.max(o.wt,.5))}[so];
+  L.sort((x,y)=>(key?key(x.o)-key(y.o):0)||(x.p||x.a).name.localeCompare((y.p||y.a).name));
+  return L;}
+function aRow(it){const a=it.a,p=it.p,o=it.o,f=a.pin&&st.found[a.pin];
+  const ics=p?gIcon(p.ic,52):`<span class="ics">${[0,1,2,3].map(k=>{const b=a.base.find(x=>x.slot===k);return b?gIcon(b.ic,26):`<span class="gi" style="width:26px;height:26px;opacity:.3"></span>`;}).join("")}</span>`;
+  return `<button class="arow${f?" done":""}" type="button" data-arm="${a.i}">${ics}
+    <span style="min-width:0"><b>${esc(p?p.name:a.name)}</b><small>${p?esc(a.name)+" · ":""}${p?"":a.base.length+" части · "}Физ. ${r1(o.neg[0])} · Стихии ${r1(elem(o))} · Poise ${r1(o.po)} · ${r1(o.wt)} кг${a.dlc?" · DLC":""}</small></span>
+    <span class="wr">${aWhere(a)}</span></button>`;}
+function renderArmor(){
+  const b=$("body"),slot=st.aslot??-1,so=st.asort||"name",L=aList();
+  let h=gearSeg()+`<div class="wbar"><div class="wstats"><span class="lab">Част</span>${[[-1,"Комплекти"],...SLOTS.map((l,k)=>[k,l])].map(([k,l])=>`<button class="stat" type="button" data-aslot="${k}" aria-pressed="${slot===k}">${l}</button>`).join("")}</div>
+    <div class="wsort">${[["name","По име"],["phys","Физ. защита"],["elem","Защита от стихии"],["poise","Poise"],["eff","Защита за кг"],["weight","Най-леки"]].map(([k,l])=>`<button type="button" data-asort="${k}" aria-pressed="${so===k}">${l}</button>`).join("")}</div>
+    <label class="sw" style="min-height:40px;border:0">Само тези, които могат да се намерят на картата<input type="checkbox" id="amap" ${st.amap?"checked":""}></label>
+    ${slot<0?`<label class="sw" style="min-height:40px;border:0">Само пълни комплекти (4 части)<input type="checkbox" id="afull" ${st.afull?"checked":""}></label>`:""}</div>`;
+  h+=`<div class="lg"><span>${slot<0?"Комплекти броня (общо за 4-те части)":"Части: "+SLOTS[slot]}</span><span>${L.length}</span></div>`;
+  if(!L.length){b.innerHTML=h+`<p class="empty">Нищо не отговаря на търсенето.</p>`;return;}
+  const lim=st.alim||100;
+  h+=L.slice(0,lim).map(aRow).join("")+(L.length>lim?`<button class="btn more" type="button" data-amore="1">Покажи още (${L.length-lim})</button>`:"");
+  h+=`<p class="credit">Стойностите са от данните на играта: защита (absorption) по вид щета, poise и тегло. „Купува се / NPC“ значи, че комплектът не лежи по света: обикновено се купува от Twin Maiden Husks в Roundtable Hold (след победа над съответния бос или за стартовите класове) или е награда от NPC.</p>`;
+  b.innerHTML=h;}
+function openArmor(a,focusSlot){
+  sel=null; card.dataset.form=1; card.style.setProperty("--c","#9b8b6e");
+  const p=a.pin&&byId.get(a.pin),f=p&&st.found[p.id];
+  const tbl=(rows)=>`<table class="stt">${rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>`;
+  const cols=a.base;
+  const per=`<table class="stt"><tr><th></th>${cols.map(c=>`<td style="color:var(--muted);font-weight:500">${SLOTS[c.slot]}</td>`).join("")}<td>Общо</td></tr>
+    ${[["Физ.",o=>o.neg[0]],["Стихии (ср.)",o=>elem(o)],["Poise",o=>o.po],["Тегло",o=>o.wt]].map(([l,fn])=>`<tr><th>${l}</th>${cols.map(c=>`<td>${r1(fn(c))}</td>`).join("")}<td>${r1(fn(a.tot))}</td></tr>`).join("")}</table>`;
+  const effs=a.ps.filter(x=>x.eff&&x.eff.length).map(x=>`<div style="margin:4px 0"><small style="color:var(--muted)">${esc(x.name)}</small>${effList(x.eff)}</div>`).join("");
+  let how;
+  if(p) how=`<p style="margin:0 0 8px">${esc(howText(p))}${p.info&&p.info.gn&&!p.info.ph?". "+esc(whereText(p)):""}.</p><button class="btn primary" type="button" data-apin="${a.i}" style="width:100%">${f?"✓ Намерено · покажи на картата":"Покажи на картата"}</button>`;
+  else if(a.drop) how=`<p style="margin:0 0 8px">Пада от врагове с шанс ~${a.drop.c}% на убийство. Най-много такива врагове има тук:</p>`+a.drop.p.map((d,k)=>`<button class="dropb" type="button" data-adrop="${a.i}:${k}"><span>${esc(d[3]?"около „"+d[3]+"“":ZLABEL(d))}</span><small>${d[4]} ${d[4]===1?"враг":"врага"} · покажи ›</small></button>`).join("");
+  else how=`<p style="margin:0">Не лежи по света. Обикновено се купува от Twin Maiden Husks в Roundtable Hold (след победа над съответния бос или ако е комплект на стартов клас) или е награда от NPC. Виж точно откъде в wiki.</p>`;
+  card.innerHTML=`<div class="grab"></div><div class="card-h"><span class="ico" style="--c:#9b8b6e">${gIcon((a.base[1]||a.base[0]).ic,50)}</span><div style="min-width:0"><div class="meta">Броня${a.dlc?" · DLC":""} · ${a.ps.length} ${a.ps.length===1?"част":"части"}</div><h3>${esc(a.name)}</h3><div class="where">${p?esc(ZN(p)):a.drop?"Пада от врагове":"Не е на картата"}</div></div><button class="x" type="button" id="cx" aria-label="Затвори">×</button></div>
+   <div class="body"><div class="card-b">
+   <div class="pieces">${a.ps.map(x=>`<figure>${gIcon(x.ic,64)}<figcaption>${esc(x.name)}</figcaption></figure>`).join("")}</div>
+   <div class="sect">Как се взима</div>${how}
+   <div class="sect">Статове ${a.base.length>1?"(на комплекта)":""}</div>${per}
+   <div class="sect">Защита по вид щета (общо)</div>${tbl(NEGN.map((l,j)=>[l,r1(a.tot.neg[j])]))}
+   <div class="sect">Устойчивост (общо)</div>${tbl(RESN.map((l,j)=>[l,Math.round(a.tot.res[j])]))}
+   ${effs?`<div class="sect">Ефекти</div>${effs}`:""}
+   <div class="btns" style="gap:16px;margin-top:8px"><a class="wl" href="${wikiUrl(a.name)}" target="_blank" rel="noopener">Wiki ↗</a><a class="wl" href="${a.fx||fextraUrl(a.name)}" target="_blank" rel="noopener">Fextralife ↗</a></div></div></div>`;
+  openCard(); $("cx").onclick=closeCard; bindCardDrag();}
+const ZLABEL=d=>MLABEL[d[0]]||"";
+function ZN(p){const z=ZONES[p.zone];return (z?z.label:MLABEL[p.m]||"")+(p.sub&&z&&p.sub!==z.label?" · "+p.sub:"");}
+let dropHL=null;
+function showDrop(a,k){const d=a.drop.p[k];if(d[0]!==curM)setLayer(d[0],true);
+  dropHL={m:d[0],x:d[1],y:d[2],t:`${a.name} · пада тук ~${a.drop.c}%`};
+  closeCard();snap("peek");flyPad(ll(d[1],d[2]),3);redraw();}
+function drawDrop(k,ox,oy){const d=dropHL;if(!d||d.m!==curM)return;
+  const x=d.x/SC*k-ox,y=d.y/SC*k-oy,r=Math.max(28,180/SC*k);
+  ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle="rgba(228,194,90,.13)";ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle="#e4c25a";ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);
+  ctx.font='600 13px "Alegreya Sans",system-ui,sans-serif';ctx.textAlign="center";ctx.textBaseline="middle";
+  const w=ctx.measureText(d.t).width+20,ty=y+r+18;ctx.fillStyle="rgba(22,23,26,.94)";ctx.beginPath();ctx.roundRect(x-w/2,ty-14,w,28,9);ctx.fill();ctx.strokeStyle="rgba(228,194,90,.7)";ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle="#f3d88f";ctx.fillText(d.t,x,ty);}
+/* talismans */
+const TAL=(A.talis||[]).map((r,i)=>({i,name:r[0],ic:r[1],wt:r[2],sum:r[3],eff:r[4],pin:r[5]||null,fx:r[6],dlc:r[7],line:r[8],lore:r[9]}));
+const TGRP=[["all","Всички"],["atk","Атака"],["mag","Магии"],["def","Защита"],["stat","Статове и HP"],["oth","Друго"]];
+function tGroup(t){const s=(t.sum+" "+t.line).toLowerCase(),a=t.eff.map(e=>e[0]).join(" ");
+  if(/sorcer|incant|spell|casting|magic attack|holy attack|fire attack|lightning attack/.test(s)||/(Sorcery|Incantation|Spell|Pyromancy) Focus Consumption|Casting|Memory/.test(a)) return "mag";
+  if(/Vigor|Mind|Endurance|Strength|Dexterity|Intelligence|Faith|Arcane|Maximum Health|Maximum Stamina|Maximum Focus|Equip Load/.test(a)) return "stat";
+  if(/negation|absorption|resistance|poise|guard|immunity|robustness|focus|vitality/.test(s)||/Absorption|Immunity|Robustness|Poise/.test(a)) return "def";
+  if(/attack|damage|power|critical|charge|jump|skill|counter|blood|bleed|frost|poison/.test(s)) return "atk";
+  return "oth";}
+TAL.forEach(t=>t.g=tGroup(t));
+function tList(){const q=query.toLowerCase(),g=st.tgrp||"all";
+  let L=TAL.filter(t=>(g==="all"||t.g===g)&&(!q||(t.name+" "+t.sum).toLowerCase().includes(q))&&(!st.tmap||t.pin));
+  if(st.tsort==="weight") L.sort((a,b)=>a.wt-b.wt||a.name.localeCompare(b.name)); return L;}
+function tRow(t){const p=t.pin&&byId.get(t.pin),f=p&&st.found[p.id];
+  return `<button class="arow${f?" done":""}" type="button" data-tal="${t.i}">${gIcon(t.ic,46)}
+    <span style="min-width:0"><b>${esc(t.name)}</b><small>${esc(t.sum)} · ${t.wt} кг${t.dlc?" · DLC":""}</small>${effList(t.eff)}</span>
+    <span class="wr">${p?`<span class="wpin">${f?"✓ намерено":"◉ на картата"}</span>`:`<span class="wpin no">не е на картата</span>`}</span></button>`;}
+function renderTalis(){const b=$("body"),g=st.tgrp||"all",L=tList();
+  let h=gearSeg()+`<div class="wbar"><div class="wstats">${TGRP.map(([k,l])=>`<button class="stat" type="button" data-tgrp="${k}" aria-pressed="${g===k}">${l}</button>`).join("")}</div>
+    <div class="wsort">${[["name","По име"],["weight","Най-леки"]].map(([k,l])=>`<button type="button" data-tsort="${k}" aria-pressed="${(st.tsort||"name")===k}">${l}</button>`).join("")}</div>
+    <label class="sw" style="min-height:40px;border:0">Само тези на картата<input type="checkbox" id="tmap" ${st.tmap?"checked":""}></label></div>`;
+  h+=`<div class="lg"><span>Талисмани</span><span>${L.length}</span></div>`;
+  h+=L.length?L.map(tRow).join(""):`<p class="empty">Няма талисман за това търсене.</p>`;
+  h+=`<p class="credit">Процентите са от данните на играта (например +12% магическа атака). Някои ефекти важат само при определено условие, което е описано в текста под името.</p>`;
+  b.innerHTML=h;}
+function openTalis(t){sel=null;card.dataset.form=1;card.style.setProperty("--c","#c99a4a");
+  const p=t.pin&&byId.get(t.pin),f=p&&st.found[p.id];
+  const how=p?`<p style="margin:0 0 8px">${esc(howText(p))}${p.info&&p.info.gn&&!p.info.ph?". "+esc(whereText(p)):""}.</p><button class="btn primary" type="button" data-tpin="${t.i}" style="width:100%">${f?"✓ Намерено · покажи на картата":"Покажи на картата"}</button>`
+    :`<p style="margin:0">Не лежи на определено място: награда от NPC или бос, купува се, или е от DLC и още няма точка. Виж точно откъде в wiki.</p>`;
+  card.innerHTML=`<div class="grab"></div><div class="card-h"><span class="ico" style="--c:#c99a4a">${gIcon(t.ic,50)}</span><div style="min-width:0"><div class="meta">Талисман${t.dlc?" · DLC":""} · ${t.wt} кг</div><h3>${esc(t.name)}</h3><div class="where">${p?esc(ZN(p)):"Не е на картата"}</div></div><button class="x" type="button" id="cx" aria-label="Затвори">×</button></div>
+   <div class="body"><div class="card-b"><p style="margin:0 0 4px;font-weight:600">${esc(t.line||t.sum)}</p>${effList(t.eff)}
+   <div class="sect">Как се взима</div>${how}
+   ${t.lore?`<p class="help" style="margin-top:10px">${esc(t.lore)}</p>`:""}
+   <div class="btns" style="gap:16px;margin-top:8px"><a class="wl" href="${wikiUrl(t.name)}" target="_blank" rel="noopener">Wiki ↗</a><a class="wl" href="${t.fx||fextraUrl(t.name)}" target="_blank" rel="noopener">Fextralife ↗</a></div></div></div>`;
+  openCard();$("cx").onclick=closeCard;bindCardDrag();}
 function renderCard(){
   const p=sel&&byId.get(sel); if(!p) return;
   delete card.dataset.form;
@@ -1462,7 +1616,7 @@ function renderCard(){
   bindCardDrag();
 }
 function select(id,fly){
-  sel=id; const p=byId.get(id); if(!p) return;
+  sel=id; dropHL=null; const p=byId.get(id); if(!p) return;
   if(p.m!==curM) setLayer(p.m,true);
   if(!enabled.has(p.cat)){enabled.add(p.cat);save();render();}
   vis=null; renderCard(); openCard();
@@ -1579,6 +1733,17 @@ document.addEventListener("click",e=>{
   if(t.id==="allZones"){zone=null;fitLayer();render();return;}
   if(t.dataset.t){toggle(t.dataset.t);return;}
   if(t.dataset.id){select(t.dataset.id,true);snap("peek");return;}
+  if(t.dataset.gear){st.gear=t.dataset.gear;save();$("body").scrollTop=0;renderGear();return;}
+  if(t.dataset.aslot){st.aslot=+t.dataset.aslot;st.alim=100;save();renderArmor();return;}
+  if(t.dataset.asort){st.asort=t.dataset.asort;st.alim=100;save();renderArmor();return;}
+  if(t.dataset.amore){st.alim=(st.alim||100)+200;const sc=$("body").scrollTop;renderArmor();$("body").scrollTop=sc;return;}
+  if(t.dataset.arm){openArmor(ARM[+t.dataset.arm]);return;}
+  if(t.dataset.apin){const a=ARM[+t.dataset.apin];select(a.pin,true);snap("peek");return;}
+  if(t.dataset.adrop){const [ai,k]=t.dataset.adrop.split(":").map(Number);showDrop(ARM[ai],k);return;}
+  if(t.dataset.tgrp){st.tgrp=t.dataset.tgrp;save();renderTalis();return;}
+  if(t.dataset.tsort){st.tsort=t.dataset.tsort;save();renderTalis();return;}
+  if(t.dataset.tal){openTalis(TAL[+t.dataset.tal]);return;}
+  if(t.dataset.tpin){const x=TAL[+t.dataset.tpin];select(x.pin,true);snap("peek");return;}
   if(t.dataset.ws){const k=t.dataset.ws;st.wstat=st.wstat||[];st.wstat=st.wstat.includes(k)?st.wstat.filter(x=>x!==k):[...st.wstat,k];save();renderWeapons();return;}
   if(t.dataset.wsort){st.wsort=t.dataset.wsort;st.wlim=120;save();renderWeapons();return;}
   if(t.dataset.wmore){st.wlim=(st.wlim||120)+200;const sc=$("body").scrollTop;renderWeapons();$("body").scrollTop=sc;return;}
@@ -1626,6 +1791,9 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
   if(e.target.id==="hideFound"){st.hideFound=e.target.checked;save();render();}
+  if(e.target.id==="amap"){st.amap=e.target.checked;save();renderArmor();return;}
+  if(e.target.id==="afull"){st.afull=e.target.checked;save();renderArmor();return;}
+  if(e.target.id==="tmap"){st.tmap=e.target.checked;save();renderTalis();return;}
   if(e.target.id==="wmap"){st.wmap=e.target.checked;save();renderWeapons();return;}
   if(e.target.id==="showNc"){st.showNc=e.target.checked;save();render();return;}
   if(e.target.id==="zoneLabels"){st.labels=e.target.checked;save();redraw();}
@@ -1637,7 +1805,7 @@ $("q").addEventListener("keydown",e=>{if(e.key==="Enter")e.target.blur();});
 addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("fsheet").hidden)closeFilters();else if(adding)setAdd(false);else closeCard();}});
 addEventListener("resize",()=>{snap(sheetState);});
 
-window.APPV="15ab247d";
+window.APPV="df9f507c";
 if("serviceWorker" in navigator&&location.protocol==="https:"){
   let reloaded=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloaded)return;reloaded=true;location.reload();});
